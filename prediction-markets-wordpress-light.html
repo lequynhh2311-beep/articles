@@ -1,0 +1,757 @@
+<div id="pma">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,300;0,400;1,400&display=swap');
+
+#pma *{box-sizing:border-box;margin:0;padding:0;}
+
+#pma{
+  font-family:'Source Serif 4',Georgia,serif;
+  background:#fff;
+  color:#1a1a1a;
+  width:100%;
+  max-width:860px;
+  margin:0 auto;
+  border-top:3px solid #1a1a1a;
+  padding-top:2.5rem;
+}
+
+#pma .kicker{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:#888;
+  margin-bottom:1rem;
+}
+
+#pma .headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,3rem);
+  font-weight:700;
+  line-height:1.1;
+  color:#1a1a1a;
+  margin-bottom:1rem;
+}
+
+#pma .headline em{
+  font-style:italic;
+  font-weight:400;
+}
+
+#pma .deck{
+  font-size:1.1rem;
+  line-height:1.65;
+  color:#444;
+  max-width:600px;
+  margin-bottom:1rem;
+  font-weight:300;
+}
+
+#pma .byline{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:#aaa;
+  letter-spacing:0.1em;
+  padding-bottom:2rem;
+  border-bottom:1px solid #e8e8e8;
+  margin-bottom:2rem;
+}
+
+#pma .stats-band{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  border:1px solid #e8e8e8;
+  margin-bottom:2.5rem;
+}
+
+#pma .stat-cell{
+  padding:1.25rem 1rem;
+  border-right:1px solid #e8e8e8;
+  cursor:pointer;
+  transition:background 0.15s;
+  position:relative;
+}
+
+#pma .stat-cell:last-child{border-right:none;}
+#pma .stat-cell:hover{background:#fafafa;}
+#pma .stat-cell.active{background:#fafafa;}
+#pma .stat-cell.active::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:2px;
+  background:#1a1a1a;
+}
+
+#pma .stat-num{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:1.4rem;
+  font-weight:500;
+  color:#1a1a1a;
+  display:block;
+}
+
+#pma .stat-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-top:0.25rem;
+  display:block;
+}
+
+#pma .section{
+  padding:2.5rem 0;
+  border-bottom:1px solid #e8e8e8;
+}
+
+#pma .section-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-bottom:0.75rem;
+}
+
+#pma .pm-h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  font-weight:700;
+  color:#1a1a1a;
+  margin-bottom:1rem;
+  line-height:1.2;
+}
+
+#pma .pm-p{
+  font-size:1rem;
+  line-height:1.8;
+  color:#444;
+  margin-bottom:1rem;
+  max-width:620px;
+}
+
+#pma .pm-bq{
+  border-left:2px solid #1a1a1a;
+  padding:0.25rem 0 0.25rem 1.25rem;
+  margin:2rem 0;
+}
+
+#pma .pm-bq .pm-p{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;
+  font-style:italic;
+  color:#1a1a1a;
+  max-width:none;
+  margin-bottom:0.5rem;
+}
+
+#pma .pm-bq cite{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:#aaa;
+  letter-spacing:0.08em;
+}
+
+#pma .person-opener{
+  display:flex;
+  gap:1.25rem;
+  align-items:flex-start;
+  padding:1.5rem;
+  background:#fafafa;
+  border:1px solid #e8e8e8;
+  margin-bottom:1.5rem;
+}
+
+#pma .person-icon{font-size:2rem;line-height:1;}
+
+#pma .person-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;
+  font-weight:700;
+  color:#1a1a1a;
+  margin-bottom:0.25rem;
+}
+
+#pma .person-desc{
+  font-size:0.875rem;
+  color:#666;
+  line-height:1.6;
+}
+
+#pma .chart-area{
+  margin:1.5rem 0;
+  padding:1.5rem;
+  background:#fafafa;
+  border:1px solid #e8e8e8;
+}
+
+#pma .chart-title{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-bottom:1.25rem;
+}
+
+#pma .bar-group{margin-bottom:1.1rem;}
+
+#pma .bar-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:#888;
+  margin-bottom:5px;
+  display:flex;
+  justify-content:space-between;
+}
+
+#pma .bar-val{color:#1a1a1a;font-weight:500;}
+
+#pma .bar-track{
+  height:6px;
+  background:#e8e8e8;
+  border-radius:1px;
+  overflow:hidden;
+}
+
+#pma .bar-fill{
+  height:100%;
+  border-radius:1px;
+  transition:width 1.2s cubic-bezier(0.4,0,0.2,1);
+  width:0%;
+}
+
+#pma .bf-dark{background:#1a1a1a;}
+#pma .bf-mid{background:#666;}
+#pma .bf-light{background:#aaa;}
+#pma .bf-accent{background:#444;}
+
+#pma .timeline{position:relative;margin:1.5rem 0;}
+
+#pma .timeline::before{
+  content:'';
+  position:absolute;
+  left:72px;top:0;bottom:0;
+  width:1px;
+  background:#e8e8e8;
+}
+
+#pma .tl-item{
+  display:flex;
+  gap:1.25rem;
+  padding:0.75rem 0;
+  cursor:pointer;
+  position:relative;
+}
+
+#pma .tl-date{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  color:#aaa;
+  width:64px;
+  flex-shrink:0;
+  padding-top:4px;
+  text-align:right;
+  line-height:1.4;
+  letter-spacing:0.05em;
+}
+
+#pma .tl-dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:#e8e8e8;
+  border:1px solid #ccc;
+  flex-shrink:0;
+  margin-top:5px;
+  position:relative;
+  z-index:1;
+  transition:all 0.2s;
+}
+
+#pma .tl-item:hover .tl-dot{background:#1a1a1a;border-color:#1a1a1a;}
+#pma .tl-item.legal .tl-dot{background:#c0392b;border-color:#c0392b;}
+#pma .tl-item.scandal .tl-dot{background:#e67e22;border-color:#e67e22;}
+#pma .tl-item.growth .tl-dot{background:#27ae60;border-color:#27ae60;}
+
+#pma .tl-content{
+  flex:1;
+  padding:0.6rem 0.9rem;
+  border-radius:2px;
+  transition:background 0.15s;
+  border:1px solid transparent;
+}
+
+#pma .tl-item:hover .tl-content{background:#fafafa;border-color:#e8e8e8;}
+#pma .tl-item.expanded .tl-content{background:#fafafa;border-color:#e8e8e8;}
+
+#pma .tl-tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:8px;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  padding:2px 6px;
+  border-radius:2px;
+  display:inline-block;
+  margin-bottom:0.3rem;
+}
+
+#pma .tag-legal{background:#fdf0ee;color:#c0392b;}
+#pma .tag-growth{background:#edf7f1;color:#27ae60;}
+#pma .tag-scandal{background:#fef5ec;color:#e67e22;}
+#pma .tag-policy{background:#eef2fb;color:#2980b9;}
+
+#pma .tl-headline{
+  font-size:0.875rem;
+  font-weight:400;
+  color:#1a1a1a;
+  line-height:1.45;
+  font-family:'Source Serif 4',serif;
+}
+
+#pma .tl-detail{
+  font-size:0.8rem;
+  color:#666;
+  line-height:1.6;
+  display:none;
+  margin-top:0.5rem;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+}
+
+#pma .tl-item.expanded .tl-detail{display:block;}
+
+#pma .scandal-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1px;
+  background:#e8e8e8;
+  border:1px solid #e8e8e8;
+  margin:1.5rem 0;
+}
+
+#pma .scandal-card{
+  background:#fff;
+  padding:1.25rem;
+  transition:background 0.15s;
+}
+
+#pma .scandal-card:hover{background:#fafafa;}
+
+#pma .scandal-amount{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:1.25rem;
+  font-weight:500;
+  color:#1a1a1a;
+  margin-bottom:0.5rem;
+}
+
+#pma .scandal-desc{
+  font-size:0.8rem;
+  color:#666;
+  line-height:1.55;
+  margin-bottom:0.75rem;
+}
+
+#pma .scandal-outcome{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:2px;
+  display:inline-block;
+}
+
+#pma .out-arrest{background:#fdf0ee;color:#c0392b;}
+#pma .out-invest{background:#fef5ec;color:#e67e22;}
+#pma .out-ban{background:#eef2fb;color:#2980b9;}
+
+#pma .verdict-toggle{
+  display:flex;
+  gap:0;
+  border:1px solid #e8e8e8;
+  border-radius:2px;
+  overflow:hidden;
+  margin:1.5rem 0;
+  width:fit-content;
+  flex-wrap:wrap;
+}
+
+#pma .verdict-btn{
+  padding:0.5rem 1.1rem;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  background:#fff;
+  color:#aaa;
+  border:none;
+  border-right:1px solid #e8e8e8;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+
+#pma .verdict-btn:last-child{border-right:none;}
+#pma .verdict-btn:hover{background:#fafafa;color:#444;}
+#pma .verdict-btn.active{background:#1a1a1a;color:#fff;}
+
+#pma .verdict-content{display:none;}
+#pma .verdict-content.active{display:block;}
+
+#pma .highlight{
+  background:#fafafa;
+  border-left:2px solid #1a1a1a;
+  padding:1rem 1.25rem;
+  margin:1rem 0;
+}
+
+#pma .highlight .pm-p{color:#444;max-width:none;}
+#pma .highlight strong{color:#1a1a1a;font-weight:600;}
+
+#pma .voices-grid{
+  display:grid;
+  gap:1px;
+  background:#e8e8e8;
+  border:1px solid #e8e8e8;
+  margin:1.5rem 0;
+}
+
+#pma .voice-row{
+  background:#fff;
+  padding:1.1rem 1.25rem;
+  display:flex;
+  gap:1.25rem;
+  align-items:flex-start;
+}
+
+#pma .voice-avatar{
+  width:34px;height:34px;
+  border-radius:50%;
+  background:#f0f0f0;
+  border:1px solid #e8e8e8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:#888;
+  flex-shrink:0;
+  font-weight:500;
+}
+
+#pma .voice-name{
+  font-size:0.875rem;
+  font-weight:600;
+  color:#1a1a1a;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.05em;
+}
+
+#pma .voice-role{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  color:#aaa;
+  margin-bottom:0.4rem;
+  letter-spacing:0.05em;
+}
+
+#pma .voice-quote{
+  font-size:0.875rem;
+  color:#444;
+  line-height:1.6;
+  font-style:italic;
+}
+
+#pma .footer-note{
+  padding:1.5rem 0;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  color:#ccc;
+  letter-spacing:0.08em;
+  border-top:1px solid #e8e8e8;
+  margin-top:1rem;
+}
+</style>
+
+<!-- HERO -->
+<div class="kicker">Special Report &nbsp;·&nbsp; March 2026</div>
+<div class="headline">They call it trading.<br><em>Critics call it gambling.</em></div>
+<p class="deck">Prediction markets drew nearly $64 billion last year. Now states, tribes, and Congress are racing to catch up — and the line between finance and wagering has never been less clear.</p>
+<div class="byline">By Quynh Le &nbsp;·&nbsp; Art/Interactive: Editorial Team</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-cell active" onclick="pmaPanel(this)">
+    <span class="stat-num">$64B</span>
+    <span class="stat-label">Industry volume '25</span>
+  </div>
+  <div class="stat-cell" onclick="pmaPanel(this)">
+    <span class="stat-num">+400%</span>
+    <span class="stat-label">Volume growth yr/yr</span>
+  </div>
+  <div class="stat-cell" onclick="pmaPanel(this)">
+    <span class="stat-num">600K+</span>
+    <span class="stat-label">Monthly active users</span>
+  </div>
+  <div class="stat-cell" onclick="pmaPanel(this)">
+    <span class="stat-num">20+</span>
+    <span class="stat-label">Civil cases pending</span>
+  </div>
+  <div class="stat-cell" onclick="pmaPanel(this)">
+    <span class="stat-num">$40M</span>
+    <span class="stat-label">Est. arbitrage profits</span>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section">
+  <div class="person-opener">
+    <div class="person-icon">🎵</div>
+    <div>
+      <div class="person-name">Chioneso Bakr, 31 — Brooklyn, NY</div>
+      <div class="person-desc">Musician, mother of two. On Feb. 1, she wagered that Taylor Swift would not perform at the Super Bowl. She won ~$100. Payout arrived within a week. She's waiting on her tax refund to go back in.</div>
+    </div>
+  </div>
+  <p class="pm-p">Bakr is one face of a market that barely existed two years ago. Platforms like Kalshi, Polymarket, and Robinhood frame such trades as investing — turning knowledge into profit. But the billions flowing through these apps have drawn a very different kind of attention.</p>
+  <div class="pm-bq">
+    <p class="pm-p">"Everything about it is sports betting. It looks like sports betting. It feels like sports betting. Calling it a financial market just so you can get around all the regulations is fundamentally wrong."</p>
+    <cite>— Victor Matheson, professor, College of the Holy Cross</cite>
+  </div>
+</div>
+
+<!-- SECTION 2: GROWTH -->
+<div class="section">
+  <div class="section-label">Growth</div>
+  <div class="pm-h2">From 4,000 users to 600,000 in a year</div>
+  <p class="pm-p">The explosion began in 2024, when Kalshi won a court case against the CFTC — removing the key federal barrier on political outcome contracts. What followed was one of fintech's most dramatic user-growth curves.</p>
+  <div class="chart-area" id="pma-chart">
+    <div class="chart-title">Industry growth metrics — 2024 vs 2025</div>
+    <div class="bar-group">
+      <div class="bar-label"><span>Monthly active users</span><span class="bar-val">4K → 600K+</span></div>
+      <div class="bar-track"><div class="bar-fill bf-dark" id="pma-b1"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-label"><span>Trading volume growth</span><span class="bar-val">+400% year/year</span></div>
+      <div class="bar-track"><div class="bar-fill bf-accent" id="pma-b2"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-label"><span>Civil cases pending nationwide</span><span class="bar-val">20+ cases</span></div>
+      <div class="bar-track"><div class="bar-fill bf-mid" id="pma-b3"></div></div>
+    </div>
+    <div class="bar-group">
+      <div class="bar-label"><span>Arbitrage profits extracted</span><span class="bar-val">~$40M estimated</span></div>
+      <div class="bar-track"><div class="bar-fill bf-light" id="pma-b4"></div></div>
+    </div>
+  </div>
+  <p class="pm-p">The concept of sports-related contracts on CFTC-designated exchanges, notes former CFTC attorney Jack Murphy, "only really happened in the last couple of years — it started around the 2025 Super Bowl."</p>
+</div>
+
+<!-- SECTION 3: TIMELINE -->
+<div class="section">
+  <div class="section-label">Legal battle — click any event to expand</div>
+  <div class="pm-h2">The timeline of a crackdown</div>
+  <p class="pm-p">The fight to draw a line between derivatives and gambling is playing out state-by-state, case-by-case.</p>
+  <div class="timeline">
+    <div class="tl-item growth" onclick="pmaTL(this)">
+      <div class="tl-date">2024</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-growth">Milestone</span>
+        <div class="tl-headline">Kalshi wins CFTC case — political contracts unlocked</div>
+        <div class="tl-detail">A federal court sided with Kalshi, removing the barrier blocking contracts tied to political outcomes. Trading surged immediately and user numbers began their 400%+ climb.</div>
+      </div>
+    </div>
+    <div class="tl-item growth" onclick="pmaTL(this)">
+      <div class="tl-date">Early 2025</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-growth">Milestone</span>
+        <div class="tl-headline">Sports contracts debut around Super Bowl LIX</div>
+        <div class="tl-detail">The Super Bowl marked the first real emergence of sports-event contracts on CFTC-designated exchanges — including the Taylor Swift halftime question that Bakr bet on.</div>
+      </div>
+    </div>
+    <div class="tl-item legal" onclick="pmaTL(this)">
+      <div class="tl-date">Mar 2025</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-legal">Legal</span>
+        <div class="tl-headline">Nevada issues cease-and-desist against Kalshi</div>
+        <div class="tl-detail">Nevada's Gaming Control Board ordered Kalshi to stop accepting bets from state residents. The first major state-level enforcement action.</div>
+      </div>
+    </div>
+    <div class="tl-item scandal" onclick="pmaTL(this)">
+      <div class="tl-date">Jun 2025</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-scandal">Insider trading</span>
+        <div class="tl-headline">Israel arrests: classified intel used to trade Iran strike contracts</div>
+        <div class="tl-detail">An Israeli military reservist and a civilian were indicted for using classified intelligence about a planned Iran strike to profit on prediction markets — generating approximately $150,000.</div>
+      </div>
+    </div>
+    <div class="tl-item legal" onclick="pmaTL(this)">
+      <div class="tl-date">Sep 2025</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-legal">Legal</span>
+        <div class="tl-headline">Massachusetts files suit against prediction market platforms</div>
+        <div class="tl-detail">Massachusetts joined Nevada in taking legal action, adding to a growing pile of litigation arguing CFTC registration doesn't override state gambling laws.</div>
+      </div>
+    </div>
+    <div class="tl-item scandal" onclick="pmaTL(this)">
+      <div class="tl-date">Dec 2025</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-scandal">Suspicious trade</span>
+        <div class="tl-headline">"Magamyman" profits $553K before Khamenei killing</div>
+        <div class="tl-detail">An anonymous trader built a massive position on Iran's Supreme Leader shortly before an Israeli strike killed him. Hundreds of millions flowed into timing bets. "Clearly, there were people who had inside information," said one economist.</div>
+      </div>
+    </div>
+    <div class="tl-item legal" onclick="pmaTL(this)">
+      <div class="tl-date">Mar 12, 2026</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-policy">Regulation</span>
+        <div class="tl-headline">CFTC formally asserts authority over insider trading</div>
+        <div class="tl-detail">The CFTC issued an advance notice of proposed rulemaking, the first explicit federal signal that enforcement on these platforms is coming.</div>
+      </div>
+    </div>
+    <div class="tl-item legal" onclick="pmaTL(this)">
+      <div class="tl-date">Mar 17, 2026</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-legal">Criminal</span>
+        <div class="tl-headline">Arizona files criminal charges against Kalshi</div>
+        <div class="tl-detail">Arizona prosecutors charged Kalshi with operating an unlicensed online gambling business — the most aggressive enforcement action yet, and the first criminal filing.</div>
+      </div>
+    </div>
+    <div class="tl-item" onclick="pmaTL(this)">
+      <div class="tl-date">Mar 23, 2026</div><div class="tl-dot"></div>
+      <div class="tl-content">
+        <span class="tl-tag tag-policy">Congress</span>
+        <div class="tl-headline">Senate bill introduced to ban all sports-related contracts</div>
+        <div class="tl-detail">A bipartisan Senate proposal would eliminate sports-event contracts entirely. Separate bills target federal officials and members of Congress. None have passed as of publication.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: SCANDALS -->
+<div class="section">
+  <div class="section-label">Abuse &amp; exploitation</div>
+  <div class="pm-h2">When the market knows too much</div>
+  <p class="pm-p">The same mechanism that makes prediction markets valuable — they aggregate private knowledge into prices — also creates an opening for those with truly private, and illegal, information.</p>
+  <div class="scandal-cards">
+    <div class="scandal-card">
+      <div class="scandal-amount">$553,000</div>
+      <div class="scandal-desc">"Magamyman" — contracts on Iranian Supreme Leader, days before Israeli strike killed him</div>
+      <div class="scandal-outcome out-invest">Under investigation</div>
+    </div>
+    <div class="scandal-card">
+      <div class="scandal-amount">$400,000</div>
+      <div class="scandal-desc">Anonymous account — bet on Maduro ouster days before US forces captured him (Dec 2025)</div>
+      <div class="scandal-outcome out-invest">Identity unknown</div>
+    </div>
+    <div class="scandal-card">
+      <div class="scandal-amount">$150,000</div>
+      <div class="scandal-desc">Israeli military reservist + civilian — used classified intel on Iran strike to trade contracts</div>
+      <div class="scandal-outcome out-arrest">Arrested &amp; indicted</div>
+    </div>
+    <div class="scandal-card">
+      <div class="scandal-amount">Undisclosed</div>
+      <div class="scandal-desc">MrBeast video editor — traded on nonpublic info about upcoming YouTube content (Feb 2026)</div>
+      <div class="scandal-outcome out-ban">Suspended &amp; fined</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: DEBATE -->
+<div class="section">
+  <div class="section-label">The debate — toggle perspectives</div>
+  <div class="pm-h2">Finance or gambling? The expert split</div>
+  <div class="verdict-toggle">
+    <button class="verdict-btn active" onclick="pmaVerdict('finance',this)">It's a financial market</button>
+    <button class="verdict-btn" onclick="pmaVerdict('gambling',this)">It's gambling</button>
+    <button class="verdict-btn" onclick="pmaVerdict('both',this)">It's complicated</button>
+  </div>
+  <div class="verdict-content active" id="pma-v-finance">
+    <div class="highlight">
+      <p class="pm-p"><strong>The case:</strong> Kalshi operates peer-to-peer — contracts are traded between buyers and sellers, not against the house. Under CFTC rules, a valid swap requires a "potential financial, economic or commercial consequence." These markets aggregate dispersed information into prices, helping forecast real-world events more accurately than polls or pundits.</p>
+    </div>
+  </div>
+  <div class="verdict-content" id="pma-v-gambling">
+    <div class="highlight">
+      <p class="pm-p"><strong>The case:</strong> The underlying product — wagering on the outcome of a sports event or election — is functionally identical to a sportsbook bet. The CFTC framing is a regulatory arbitrage maneuver. Under IGRA and decades of state gambling law, this requires state licensing and benefits tribal gaming compacts.</p>
+    </div>
+  </div>
+  <div class="verdict-content" id="pma-v-both">
+    <div class="highlight">
+      <p class="pm-p"><strong>The case:</strong> Federal law governs futures and swaps. State law governs gambling. Both have legitimate claims. As ASU law professor Derrick Beetso puts it: "Right now they're battling the legal fight to determine where the line is — what's really gambling, what's really gaming, and what should be protected."</p>
+    </div>
+  </div>
+
+  <div class="voices-grid">
+    <div class="voice-row">
+      <div class="voice-avatar">VM</div>
+      <div>
+        <div class="voice-name">Victor Matheson</div>
+        <div class="voice-role">Professor, College of the Holy Cross</div>
+        <div class="voice-quote">"Everything about it is sports betting. Calling it a financial market just so you can get around all the regulations is fundamentally wrong."</div>
+      </div>
+    </div>
+    <div class="voice-row">
+      <div class="voice-avatar">LP</div>
+      <div>
+        <div class="voice-name">Lin Peng</div>
+        <div class="voice-role">Finance professor, Baruch College</div>
+        <div class="voice-quote">"Now prediction markets have become a buzzword. You see it in the news. It's drawing attention from regulators."</div>
+      </div>
+    </div>
+    <div class="voice-row">
+      <div class="voice-avatar">DB</div>
+      <div>
+        <div class="voice-name">Derrick Beetso</div>
+        <div class="voice-role">Law professor, ASU · member, Navajo Nation</div>
+        <div class="voice-quote">"They're basically jeopardizing those agreements and upsetting what are called the settled expectations between the states and the tribes."</div>
+      </div>
+    </div>
+    <div class="voice-row">
+      <div class="voice-avatar">DZ</div>
+      <div>
+        <div class="voice-name">Dexin Zhou</div>
+        <div class="voice-role">Assoc. professor of economics, Baruch College</div>
+        <div class="voice-quote">"You want the market to be as informative as possible. But you also care about the fairness dimension. It's kind of like the Wild West at this moment."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">Source: Reporting by Quynh Le. Data: Polymarket, CFTC filings, court records, academic research.</div>
+
+<script>
+function pmaPanel(el){
+  document.querySelectorAll('#pma .stat-cell').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+}
+function pmaTL(el){
+  var was=el.classList.contains('expanded');
+  document.querySelectorAll('#pma .tl-item').forEach(function(i){i.classList.remove('expanded');});
+  if(!was) el.classList.add('expanded');
+}
+function pmaVerdict(id,btn){
+  document.querySelectorAll('#pma .verdict-btn').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('#pma .verdict-content').forEach(function(c){c.classList.remove('active');});
+  btn.classList.add('active');
+  document.getElementById('pma-v-'+id).classList.add('active');
+}
+(function(){
+  var done=false;
+  function run(){
+    if(done) return; done=true;
+    setTimeout(function(){
+      var t={'pma-b1':97,'pma-b2':80,'pma-b3':35,'pma-b4':55};
+      for(var k in t){var e=document.getElementById(k);if(e)e.style.width=t[k]+'%';}
+    },300);
+  }
+  if(typeof IntersectionObserver!=='undefined'){
+    var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)run();});},{threshold:0.2});
+    var el=document.getElementById('pma-chart');
+    if(el) obs.observe(el); else run();
+  } else { run(); }
+})();
+</script>
+</div>
